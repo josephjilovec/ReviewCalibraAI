@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reviewcalibraai"
+version = "0.2.0"
+description = "Transparent reviewer-to-paper matching for conference peer review"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Joseph Jilovec"}]
+dependencies = ["pandas>=2.0,<4"]
+
+[project.scripts]
+reviewcalibraai = "reviewcalibraai.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["reviewcalibraai*"]
+
+[tool.setuptools.package-data]
+reviewcalibraai = ["data/*.json"]
+
+[project.urls]
+Repository = "https://github.com/josephjilovec/ReviewCalibraAI"
