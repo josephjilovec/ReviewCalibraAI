@@ -106,3 +106,41 @@ The suite checks the demo, exact affinity, declared conflicts, self-review, capa
 ## License
 
 MIT.
+
+### Reproducible synthetic assignment benchmark
+
+Run the installed package or a local source checkout:
+
+```sh
+python -m reviewcalibraai.benchmark
+python -m reviewcalibraai.benchmark --seed 20270101 --timing
+```
+
+The default command emits a deterministic JSON report with a SHA-256 fingerprint
+of the sorted assignment results. It uses fictional topic labels and
+`example.invalid` identifiers; no reviewer or author records are needed.
+The optional timing field is host-dependent and is omitted by default.
+
+Seed 20270101, three requested reviewers/paper and minimum affinity 0.15:
+
+| Synthetic scenario | Reviewers | Papers | Available capacity | Assigned/requested | Missing |
+|---|---:|---:|---:|---:|---:|
+| Balanced | 60 | 40 | 146 | 120/120 | 0 |
+| Capacity-limited | 24 | 60 | 57 | 57/180 | 123 |
+| Conflict-heavy | 100 | 80 | 250 | 240/240 | 0 |
+
+The benchmark independently checks declared conflicts, maximum loads, unique
+reviewers per paper, exact keyword affinity and requested slots. It reports
+coverage, missing slots, mean raw affinity, and highest final load. Separate
+seeded small-graph regression tests compare the matcher with an exhaustive
+per-paper subset oracle, cover preloaded reviewers and affinity thresholds,
+check determinism under reordered input, and test monotonicity under expanded
+capacity and stricter affinity.
+
+This benchmark is illustrative, not a claim of production performance, global
+affinity/fairness optimality, or success on real conferences. Synthetic inputs
+do not establish realistic conflict density, review quality, or institutional
+policy compliance. Runtime depends on the machine and dependency versions;
+record those when comparing timings. Fingerprints describe the specific run
+and are useful for same-version reproducibility, not a cross-version API
+guarantee.
